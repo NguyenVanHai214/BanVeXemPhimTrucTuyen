@@ -1,0 +1,304 @@
+@charset "ISO-8859-1";
+.nav-link{
+	color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+.nav-link:hover{
+	color: var(--primary-color);
+}
+.content {
+  flex: 1;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  overflow-y: auto;
+}
+
+.content h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+  margin-left: 40%;
+  font-family: 'Anton', sans-serif;
+}
+
+.suatchieu-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.suatchieu-table thead {
+  background-color: var(--primary-color);
+  color: black;
+}
+
+.suatchieu-table th, .suatchieu-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.suatchieu-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.container {
+  display: flex;
+}
+
+/* Form Styling */
+.form-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  color: black;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ccc;  
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-group input:focus {
+  border-color: #f3ea28; 
+  outline: none;
+  box-shadow: 0 0 6px rgba(255, 102, 0, 0.3);
+}
+.btn-add {
+  background-color: #3AB0FF;
+  color: white;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(58, 176, 255, 0.3);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-add:hover {
+  background-color: #269fe0; 
+  box-shadow: 0 6px 12px rgba(58, 176, 255, 0.4); 
+}
+
+/* Phần chức năng */
+.btn-edit {
+  background-color: #4CAF50; 
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(76, 175, 80, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-edit:hover {
+  background-color: #45a049;
+}
+.btn-delete {
+  background-color: #f44336; /* Đỏ */
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 8px;
+  box-shadow: 0 3px 6px rgba(244, 67, 54, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-delete:hover {
+  background-color: #d32f2f;
+}
+
+.alert-box {
+  background-color: var(--primary-color);
+  color: #000;
+  font-weight: 500;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  border-left: 6px solid #ff9900;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 4px 8px rgba(255, 255, 0, 0.3);
+  animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+ #form-sua {
+    width: 500px; /* hoặc 100% tuỳ kích thước */
+    margin: 20px auto; /* auto để căn giữa ngang */
+    padding: 20px;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  #form-sua h3 {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  #form-sua .form-group {
+    margin-bottom: 12px;
+  }
+
+  #form-sua .form-group label {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  #form-sua .form-group input {
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+  }
+
+  #form-sua .btn-edit {
+    width: 100%;
+    padding: 10px;
+    background-color: #3a0ca3;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  #form-sua .btn-edit:hover {
+    background-color: #5f38b7;
+  }
+  /* Overlay toàn màn hình cho form sửa */
+#form_sua {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Form sửa nổi lên giữa màn hình */
+#form-sua {
+  width: 500px;
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  animation: fadeInScale 0.3s ease;
+  color: #000;
+}
+
+#form-sua h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+}
+
+#form-sua .form-group {
+  margin-bottom: 15px;
+}
+
+#form-sua .form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+#form-sua .form-group input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+}
+
+#form-sua .form-group input:focus {
+  border-color: #3ab0ff;
+  outline: none;
+}
+
+#form-sua .form-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+#form-sua .btn-edit {
+  background-color: #3ab0ff;
+  color: #fff;
+  padding: 10px 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  flex: 1;
+  margin-right: 10px;
+  transition: background-color 0.3s ease;
+}
+
+#form-sua .btn-edit:hover {
+  background-color: #269fe0;
+}
+
+#form-sua .btn-cancel {
+  background-color: #ccc;
+  color: #000;
+  padding: 10px 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  flex: 1;
+  transition: background-color 0.3s ease;
+}
+
+#form-sua .btn-cancel:hover {
+  background-color: #aaa;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+  

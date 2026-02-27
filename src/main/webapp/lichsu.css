@@ -1,0 +1,202 @@
+/* lichsu.css - Giao diện Lịch sử giao dịch Luxcine */
+
+/* 1. Container chính bọc bảng - Hiệu ứng kính mờ */
+.history-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.05); /* Nền trắng cực mờ */
+    backdrop-filter: blur(12px); /* Làm mờ hậu cảnh galaxy phía sau */
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Viền mỏng sáng nhẹ */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    color: var(--text-color);
+    font-family: var(--font-family);
+}
+
+/* 2. Tiêu đề trang */
+.history-title {
+    text-align: center;
+    font-family: 'Anton', sans-serif; /* Font tiêu đề phim */
+    color: var(--primary-color); /* Màu vàng thương hiệu */
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(243, 234, 40, 0.4);
+}
+
+/* 3. Bảng dữ liệu */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+/* Header của bảng */
+.history-table thead {
+    background-color: rgba(0, 0, 0, 0.4); /* Nền đen mờ cho tiêu đề cột */
+    border-bottom: 2px solid rgba(243, 234, 40, 0.3); /* Viền vàng mờ */
+}
+
+.history-table th {
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+/* Thân bảng */
+.history-table tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.history-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.history-table tbody tr:hover {
+    background-color: rgba(243, 234, 40, 0.08); /* Hover màu vàng rất nhẹ */
+    transform: translateY(-2px);
+}
+
+.history-table td {
+    padding: 20px 15px;
+    vertical-align: top; /* Căn lề trên để nội dung thẳng hàng */
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* 4. Các thành phần chi tiết trong bảng */
+
+/* Icon font awesome */
+.history-table i {
+    color: var(--primary-color);
+    width: 20px; /* Cố định chiều rộng để thẳng hàng */
+    text-align: center;
+    margin-right: 5px;
+}
+
+/* Giá tiền */
+.price-text {
+    font-family: 'Anton', sans-serif;
+    color: #ff9f43; /* Màu cam nổi bật cho tiền */
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+/* Combo bắp nước */
+.combo-text {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    color: #fff;
+}
+
+/* 5. Trạng thái (Badge) */
+.status-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: center;
+    min-width: 100px;
+    text-transform: uppercase;
+}
+
+/* Trạng thái thành công */
+.status-success {
+    background-color: rgba(46, 204, 113, 0.15); /* Nền xanh lá trong suốt */
+    color: #2ecc71; /* Chữ xanh lá sáng */
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    box-shadow: 0 0 10px rgba(46, 204, 113, 0.2);
+}
+/* Trạng thái Chờ/Chưa thanh toán (Màu đỏ) */
+.status-pending {
+    background-color: rgba(235, 47, 6, 0.15) !important; /* Nền đỏ cam trong suốt */
+    color: #ff4757 !important; /* Chữ đỏ tươi neon */
+    border: 1px solid rgba(255, 71, 87, 0.5) !important; /* Viền đỏ */
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.3); /* Phát sáng nhẹ */
+    white-space: nowrap; /* Giữ chữ trên 1 dòng, không bị xuống hàng */
+}
+/* 6. Empty State (Khi chưa có lịch sử) */
+.empty-history {
+    text-align: center;
+    padding: 60px 20px;
+    color: #ccc;
+}
+
+.empty-history i {
+    color: var(--primary-color);
+    opacity: 0.5;
+    margin-bottom: 20px;
+}
+
+.empty-history p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.empty-history a {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: var(--primary-color);
+    color: #000;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.empty-history a:hover {
+    background-color: #fff;
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+/* 7. Responsive Mobile */
+@media (max-width: 768px) {
+    .history-container {
+        padding: 15px;
+        margin: 20px 10px;
+    }
+    
+    .history-table thead {
+        display: none; /* Ẩn header trên mobile cho gọn */
+    }
+
+    .history-table, .history-table tbody, .history-table tr, .history-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .history-table tr {
+        background: rgba(255,255,255,0.05);
+        margin-bottom: 15px;
+        border-radius: 10px;
+        padding: 15px;
+    }
+
+    .history-table td {
+        padding: 5px 0;
+        text-align: left;
+    }
+
+    /* Tạo label giả cho mobile nếu cần */
+    .history-table td::before {
+        content: attr(data-label); 
+        font-weight: bold;
+        color: var(--primary-color);
+        margin-right: 10px;
+        display: none; /* Bỏ comment nếu muốn hiện label cột */
+    }
+}
+

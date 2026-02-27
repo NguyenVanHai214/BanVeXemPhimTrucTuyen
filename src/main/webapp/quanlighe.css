@@ -1,0 +1,37 @@
+/* Áp dụng chung cho cả form thêm và form sửa */
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  color: #000;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  /* bỏ style mặc định của một số trình duyệt cho gọn */
+  appearance: none;          /* standard */
+  -webkit-appearance: none;  /* Safari/Chrome */
+  -moz-appearance: none;     /* Firefox */
+  min-height: 40px;          /* đồng bộ chiều cao với input */
+}
+
+.form-group select:focus {
+  border-color: #f3ea28;
+  outline: none;
+  box-shadow: 0 0 6px rgba(255, 102, 0, 0.3);
+}
+
+/* (tuỳ chọn) thêm mũi tên gọn gàng cho select */
+.form-group select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, #666 50%),
+    linear-gradient(135deg, #666 50%, transparent 50%),
+    linear-gradient(to right, #ccc, #ccc);
+  background-position:
+    calc(100% - 20px) calc(50% - 4px),
+    calc(100% - 15px) calc(50% - 4px),
+    calc(100% - 40px) 50%;
+  background-size: 5px 5px, 5px 5px, 1px 60%;
+  background-repeat: no-repeat;
+  padding-right: 48px; /* chừa chỗ cho mũi tên */
+}

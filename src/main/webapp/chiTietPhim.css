@@ -1,0 +1,592 @@
+:root {
+    --text-color: #ffffff;
+    --primary-color: #f3ea28;
+    --button-bg: #ffffff;
+    --button-text: #3a0ca3;
+    --button-hover-bg: linear-gradient(45deg, #f3ea28, #ff9900);
+    --button-hover-text: #ffffff;
+    --navbar-height: 78px;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+      /* font-size: 20px; */
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-family: var(--font-family);
+    color: var(--text-color);
+}
+
+body {
+    /* background: radial-gradient(circle at center, #00ffe0 0%, #250066 50%, #000000 100%); */
+    background: radial-gradient(circle at center, #3a0ca3 0%, #1e085c 50%, #000000 100%);
+    font-family: 'Poppins', sans-serif;
+}
+ .main {
+    width: 1200px;
+    margin: 0 auto;
+}
+    /* HEADER */
+.header__navbar {
+    height: var(--navbar-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.header_navbar-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-weight: 550;
+}
+.header_navbar-item {
+    color: var(--text-color);
+    margin-left: 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.header_navbar-item:first-child {
+    margin-left: 0;
+}
+.header_navbar-item:hover {
+    color: var(--primary-color);
+}
+/* LOGO */
+.header_navbar-item img {
+    height: 90px;
+    object-fit: contain;
+    display: block;
+}
+/* Phần thể loại */
+.has-dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(30, 8, 92, 0.95); /* Tông tím tối trong suốt */
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    min-width: 180px;
+    display: none;
+    z-index: 1000;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+}
+
+.dropdown-menu li {
+    padding: 10px 18px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-menu li a {
+    color: #ffffff;
+    text-decoration: none;
+    display: block;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.dropdown-menu li:hover {
+    background-color: var(--primary-color); /* Hồng nổi bật */
+}
+
+.dropdown-menu li:hover a {
+    color: #fff; /* Đảm bảo chữ trắng trên nền hồng */
+}
+
+.has-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/*Button đăng kí, đăng nhập*/
+.header_navbar-item button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+ /*.header_navbar-item button:hover {
+    background-color: var(--primary-color);
+    color: #000;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+*/
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.header_search-input {
+    padding: 8px 36px 8px 14px;
+    width: 250px;
+    height: 36px;
+    border: none;
+    border-radius: 50px;
+    color: black;
+    font-size: 14px;
+    /* background-color: rgba(255, 255, 255, 0.15); */
+    outline: none;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    caret-color: black;
+}
+.search-icon {
+    position: absolute;
+    right: 12px;
+    font-size: 16px;
+    color: #050505;
+    cursor: pointer;
+}
+
+/* Phần info phim */
+.phim-info img {
+  width: 100%;
+  border-radius: 12px;
+}
+.section-title{
+  font-family: 'Anton', sans-serif;
+  color: white;
+  font-size: 35px;
+}
+/* Phần chọn ngày */
+.chon-ngay {
+   	display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    
+}
+/* .chon-ngay button.active {
+  background-color: #fcd12a;
+  color: black;
+} */
+
+.btn-group{
+  height: 80px;
+  width: 35%;
+  
+}
+.btn-outline-light {
+  font-size: 20px;
+  margin: 0 30px;
+  border-radius: 12px !important;
+  padding: 10px 24px;
+  font-family: 'Anton', sans-serif;
+  border: 1px solid #fcd12a;
+  color: #fcd12a;
+  transition: all 0.35s ease-in-out; /* mượt hơn */
+  transform: scale(1); /* cần để scale hoạt động */
+
+}
+.btn-outline-light.active {
+  background-color: var(--primary-color); /* vàng */
+  color: black;
+  border-color: var(--primary-color);
+  transform: scale(1.05);
+}
+/* Phần chọn giờ */
+.badge {
+  cursor: pointer;
+  background-color: transparent;
+  border: 1px solid #fcd12a;
+  color: #fcd12a;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  margin: 5px;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+.badge:hover{
+  background-color: #fff;
+  color: black;
+}
+/* Khi được chọn */
+.badge.selected-badge {
+  background-color: #fcd12a; /* Vàng */
+  color: black;
+  transform: scale(1.1);
+}
+.badge a {
+    color: inherit;        /* kế thừa màu từ .badge */
+    text-decoration: none; /* bỏ gạch chân */
+    font-family: inherit;  /* kế thừa font từ .badge */
+    display: inline-block; /* giữ cấu trúc inline */
+    width: 100%;
+    height: 100%;
+    text-align: center;    /* căn giữa chữ nếu muốn */
+}
+.badge a:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+                                                                 
+/* Phần chọn loại vé */
+.chon-loai-ve .card {
+  background-color: rgba(255, 255, 255, 0.05); /* Nửa trong suốt để hòa nền đẹp */
+  border: 1px solid #fcd12a;
+  border-radius: 16px;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(4px); /* tạo hiệu ứng kính */
+}
+
+.chon-loai-ve .card:hover {
+  /* transform: translateY(-5px); */
+  box-shadow: 0 8px 18px rgba(252, 209, 42, 0.4);
+}
+
+.chon-loai-ve h5 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #ffff;
+}
+
+/* Nút cộng/trừ */
+.chon-loai-ve button {
+  background-color: #f8f9fa	;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin: 0 5px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.chon-loai-ve button:hover {
+  background-color: #ffe55c;
+  transform: scale(1.1);
+}
+
+.chon-loai-ve span {
+  font-size: 1.2rem;
+  min-width: 24px;
+  display: inline-block;
+}
+.text-tb{
+  font-family: 'Anton', sans-serif;
+  color: #ffe55c;
+  font-size: 25px;
+}
+
+/* Phần ghế */
+.ghe,
+.ghe-doi {
+  width: 35px;
+  height: 35px;
+  margin: 4px;
+  border: none;
+  border-radius: 5px;
+  background-color: white;
+  color: #4b0082;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.ghe:hover,
+.ghe-doi:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+/* Ghế đôi */
+.ghe-doi {
+  width: 70px; /* gấp đôi */
+  background-color: white;
+}
+
+/* Ghế đã đặt (không được chọn) */
+/* .ghe.da-chon,
+.ghe-doi.da-chon {
+  background-color: #555;
+  color: white;
+  pointer-events: none;
+} */
+
+/* Ghế đang chọn */
+.ghe.chon,
+.ghe-doi.chon {
+  background-color: var(--primary-color);
+  color: black;
+}
+
+/* Chú thích (legend) */
+.ghe-chuthich .legend {
+  display: inline-block;
+  width: 30px;
+  height: 20px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+.ghe-chuthich {
+  color: white;
+  font-weight: 500;
+  font-family: 'Montserrat', sans-serif;
+}
+.man-hinh {
+  width: 100%;
+  height: 30px;
+  background-color: #ffffff;
+  margin: 20px auto;
+  text-align: center;
+  line-height: 30px;
+  color: black;
+  border-radius: 10px;
+}
+
+/* Phần bắp nước */
+.chon-bap-nuoc {
+    color: #fff;
+    margin-top: 3rem;
+}
+
+.chon-bap-nuoc .card {
+    background: #1a1a2e;
+    border: 1px solid #2c2c3b;
+    border-radius: 1rem;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chon-bap-nuoc .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
+}
+
+.chon-bap-nuoc img {
+    max-width: 100%;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.chon-bap-nuoc h6 {
+    color: #ffd60a;
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.chon-bap-nuoc p {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: #d1d1d1;
+}
+
+/* Nút cộng trừ */
+.chon-bap-nuoc button {
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    background-color: #ffff;
+    color: #000;
+    border-radius: 20%;
+    margin: 0 10px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+.chon-bap-nuoc button:hover {
+    background-color: #ffea00;
+    transform: scale(1.1);
+}
+.chon-bap-nuoc span {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+}
+.chon-bap-nuoc .col-md-4 {
+  margin-top: 20px;
+}
+
+/* Phần footer */
+.footer {
+    background-color: #0d0221;
+    background: linear-gradient(to top, #0d0221, #1e085c);
+    color: #eee;
+    font-family: 'Poppins', sans-serif;
+    padding: 40px 20px 10px;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-top: 30px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1200px;
+    margin-left: 180px;
+}
+
+.footer-about, .footer-links, .footer-contact, .footer-social {
+    flex: 1 1 200px;
+}
+
+.footer h3, .footer h4 {
+    color: #f39c12;
+    margin-bottom: 10px;
+}
+
+.footer p, .footer a {
+    font-size: 14px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #f39c12;
+    text-decoration: underline;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin: 6px 0;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    color: #ccc;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #f39c12;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 15px 0 5px;
+    font-size: 13px;
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    color: #888;
+}
+
+.tong-tien-fixed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #000;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  font-size: 18px;
+}
+
+.tong-tien-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #000;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 18px;
+    z-index: 999;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.tong-tien-ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin: 0 70px;
+}
+
+.rap-title {
+    font-weight: 600;
+    font-size: 18px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.btn-thanh-toan {
+    background: var(--primary-color);
+    color: black;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    display: inline-block;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.btn-thanh-toan:hover {
+    background: #ffbb00;
+    transform: scale(1.05);
+}
+
+
+.gio-chieu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* Ghế đã đặt */
+.ghe.da-dat,
+.ghe-doi.da-dat {
+  background-color: #555 !important; /* màu xám */
+  color: #fff !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+

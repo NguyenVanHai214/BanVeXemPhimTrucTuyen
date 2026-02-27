@@ -1,0 +1,329 @@
+.content {
+  flex: 1;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  overflow-y: auto;
+}
+
+.content h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+  margin-left: 40%;
+  font-family: 'Anton', sans-serif;
+}
+
+/* Bảng quản lý phim */
+.phim-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.phim-table thead {
+  background-color: var(--primary-color);
+  color: black;
+}
+
+.phim-table th, .phim-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.phim-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.container {
+  display: flex;
+}
+
+/* Form Styling */
+.form-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  color: black;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ccc;  
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #f3ea28; 
+  outline: none;
+  box-shadow: 0 0 6px rgba(255, 102, 0, 0.3);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.btn-add {
+  background-color: #3AB0FF;
+  color: white;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(58, 176, 255, 0.3);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-add:hover {
+  background-color: #269fe0; 
+  box-shadow: 0 6px 12px rgba(58, 176, 255, 0.4); 
+}
+
+/* Nút sửa / xóa */
+.btn-edit {
+  background-color: #4CAF50; 
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(76, 175, 80, 0.2);
+}
+.btn-edit:hover {
+  background-color: #45a049;
+}
+.btn-delete {
+  background-color: #f44336;
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-left: 1px;
+  margin-top: 20px;
+  box-shadow: 0 3px 6px rgba(244, 67, 54, 0.2);
+}
+.btn-delete:hover {
+  background-color: #d32f2f;
+}
+
+/* Thông báo */
+.alert-box {
+  background-color: var(--primary-color);
+  color: #000;
+  font-weight: 500;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  border-left: 6px solid #ff9900;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 4px 8px rgba(255, 255, 0, 0.3);
+}
+.alert-box p {
+  margin: 0;
+}
+.movie-img {
+  width: 80px;       /* chiều rộng ảnh */
+  height: auto;      /* tự điều chỉnh chiều cao theo tỷ lệ */
+  border-radius: 5px; /* bo góc nhẹ */
+}
+
+
+
+
+#popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Hộp nội dung popup */
+.popup-box {
+  background: #9f9f9f;
+  padding: 20px;
+  max-width: 600px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease;
+}
+
+.popup-box h3 {
+  margin-top: 0;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.btn-more {
+  background: none;
+  border: none;
+  color: blue;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.popup-close-btn {
+  display: inline-block;
+  background: linear-gradient(180deg, #ff6f61 0%, #ff3b2f 100%); /* gradient ấm */
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;         /* pill */
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(255, 59, 47, 0.18);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s;
+  user-select: none;
+  margin-left: 80%;
+}
+
+/* nhỏ gọn / outline variant (dùng nếu nền popup tối) */
+.popup-close-btn.outline {
+  background: transparent;
+  color: #111;
+  border: 2px solid rgba(0,0,0,0.08);
+  box-shadow: none;
+}
+
+/* dark modal variant — nền trắng nhưng chữ đen */
+.popup-dark .popup-close-btn {
+  background: #111;    /* nếu muốn nút đậm trên nền trắng */
+  color: #fff;
+}
+
+.nav-link{
+	color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+.nav-link:hover{
+	color: var(--primary-color);
+}
+
+.btn-more {
+    background-color: transparent;
+    border: none;
+    color: #ffcc00;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    text-decoration: none; /* Bỏ gạch chân */
+}
+
+.btn-more:hover {
+    background-color: rgba(255, 204, 0, 0.1);
+    color: #ffd633;
+}
+
+
+
+/* Overlay */
+.edit-form-overlay {
+  display: none; /* Ẩn mặc định */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Form sửa */
+.edit-form {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 90%;              /* co theo màn hình */
+  max-width: 500px;        /* tối đa 500px */
+  max-height: 90vh;        /* cao tối đa 90% màn hình */
+  overflow-y: auto;        /* thêm thanh cuộn dọc nếu nội dung dài */
+  color: #000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: slideDown 0.3s ease;
+}
+
+
+.edit-form h3 {
+  margin-top: 0;
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.edit-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-save {
+  background-color: #28a745;
+  color: white;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.btn-save:hover {
+  background-color: #218838;
+}
+
+.btn-cancel {
+  background-color: #6c757d;
+  color: white;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.btn-cancel:hover {
+  background-color: #5a6268;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+

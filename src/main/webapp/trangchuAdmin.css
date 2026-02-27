@@ -1,0 +1,341 @@
+:root {
+    --text-color: #ffffff;
+    --primary-color: #f3ea28;
+    --button-bg: #ffffff;
+    --button-text: #3a0ca3;
+    --button-hover-bg: linear-gradient(45deg, #f3ea28, #ff9900);
+    --button-hover-text: #ffffff;
+    --navbar-height: 78px;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --sidebar-bg: #160041	;
+
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-family: var(--font-family);
+    color: var(--text-color);
+}
+
+body {
+    /* background: radial-gradient(circle at center, #00ffe0 0%, #250066 50%, #000000 100%); */
+    background: radial-gradient(circle at center, #3a0ca3 0%, #1e085c 50%, #000000 100%);
+    font-family: 'Poppins', sans-serif;
+}
+ .main {
+    margin: 0 auto;
+}
+    /* HEADER */
+.header__navbar {
+    height: var(--navbar-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    width: 1200px;
+    margin: 0 auto;
+}
+.header_navbar-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-weight: 550;
+}
+.header_navbar-item {
+    color: var(--text-color);
+    margin-left: 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.header_navbar-item:first-child {
+    margin-left: 0;
+}
+.header_navbar-item:hover {
+    color: var(--primary-color);
+}
+/* LOGO */
+.header_navbar-item img {
+    height: 90px;
+    object-fit: contain;
+    display: block;
+}
+/* Phần thể loại */
+.has-dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(30, 8, 92, 0.95); /* Tông tím tối trong suốt */
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    min-width: 180px;
+    display: none;
+    z-index: 1000;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+}
+
+.dropdown-menu li {
+    padding: 10px 18px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-menu li a {
+    color: #ffffff;
+    text-decoration: none;
+    display: block;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.dropdown-menu li:hover {
+    background-color: var(--primary-color); /* Hồng nổi bật */
+}
+
+.dropdown-menu li:hover a {
+    color: #fff; /* Đảm bảo chữ trắng trên nền hồng */
+}
+
+.has-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/*Button đăng kí, đăng nhập*/
+.header_navbar-item button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+ .header_navbar-item button:hover {
+    background-color: var(--primary-color);
+    color: #000;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.header_search-input {
+    padding: 8px 36px 8px 14px;
+    width: 250px;
+    height: 36px;
+    border: none;
+    border-radius: 50px;
+    color: black;
+    font-size: 14px;
+    /* background-color: rgba(255, 255, 255, 0.15); */
+    outline: none;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    caret-color: black;
+}
+.search-icon {
+    position: absolute;
+    right: 12px;
+    font-size: 16px;
+    color: #050505;
+    cursor: pointer;
+}
+.nav-link{
+	color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+.nav-link:hover{
+	color: var(--primary-color);
+}
+
+.container{
+    height: 570px;
+    
+}
+ /* Phần menu trái */
+ .sidebar {
+  width: 250px;
+  background-color: var(--sidebar-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  padding: 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.nav a:hover {
+  background-color: var(--primary-color);
+  color: #000;
+}
+
+
+
+/* =======================================================
+   FIX LỖI BỐ CỤC: SIDEBAR TRÁI - NỘI DUNG PHẢI
+   ======================================================= */
+
+/* 1. Thiết lập khung bao ngoài (Container) */
+.container {
+    display: flex !important; /* Bắt buộc xếp ngang */
+    flex-direction: row;      /* Hướng từ trái sang phải */
+    width: 100%;              /* Chiếm toàn bộ chiều rộng màn hình */
+    /* Tính chiều cao: 100% màn hình trừ đi chiều cao Header (78px) */
+    min-height: calc(100vh - var(--navbar-height)); 
+    margin: 0;                /* Xóa margin auto cũ */
+    
+    /* Màu nền & Hiệu ứng kính */
+    background: rgba(0, 0, 0, 0.4); 
+    backdrop-filter: blur(5px);
+}
+
+/* 2. Sidebar (Cột bên trái) */
+.sidebar {
+    width: 250px;           /* Chiều rộng cố định */
+    min-width: 250px;       /* Không cho co nhỏ hơn 250px */
+    background-color: var(--sidebar-bg); /* Màu nền tím đậm */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255,255,255,0.1); /* Đường kẻ ngăn cách mờ */
+}
+
+/* 3. Main Content (Nội dung chính bên phải) */
+.main-content {
+    flex-grow: 1;           /* Tự động chiếm hết khoảng trống còn lại */
+    width: calc(100% - 250px); /* Đảm bảo chiều rộng chuẩn */
+    padding: 30px;          /* Khoảng cách lề trong */
+    overflow-y: auto;       /* Nếu dài quá thì hiện thanh cuộn riêng */
+}
+
+/* =======================================================
+   GIAO DIỆN BIỂU ĐỒ (DARK MODE)
+   ======================================================= */
+
+/* =======================================================
+   GIAO DIỆN BIỂU ĐỒ NỔI BẬT (NEON GLOW STYLE)
+   ======================================================= */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.chart-card {
+    /* 1. Nền tối, đặc hơn để tách biệt với background chính */
+    background: #2a2a5e; /* Màu chàm tối, không trong suốt */
+
+    /* 2. Viền màu vàng Neon chủ đạo, dày hơn */
+    border: 2px solid var(--primary-color);
+
+    border-radius: 16px; /* Bo góc mềm mại hơn */
+    padding: 25px; /* Tăng khoảng cách bên trong */
+
+    /* 3. Hiệu ứng phát sáng (Neon Glow) mạnh mẽ */
+    box-shadow:
+        0 0 15px rgba(243, 234, 40, 0.4), /* Lớp phát sáng vàng bên ngoài */
+        0 5px 20px rgba(0, 0, 0, 0.7);    /* Lớp bóng đen tạo chiều sâu bên trong */
+
+    transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+}
+
+/* Hiệu ứng khi di chuột vào thẻ */
+.chart-card:hover {
+    transform: translateY(-7px); /* Bay lên cao hơn chút */
+    /* Tăng độ phát sáng khi hover */
+    box-shadow:
+        0 0 30px rgba(243, 234, 40, 0.7),
+        0 10px 30px rgba(0, 0, 0, 0.8);
+    border-color: #fff; /* Đổi màu viền sang trắng để tạo điểm nhấn khi hover */
+}
+
+/* Tiêu đề của biểu đồ */
+.chart-card h3 {
+    margin-top: 0;
+    /* 4. Đổi màu chữ sang vàng Neon */
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    /* Thêm hiệu ứng phát sáng cho chữ */
+    text-shadow: 0 0 8px rgba(243, 234, 40, 0.6);
+
+    /* Đường gạch chân màu vàng mờ */
+    border-bottom: 2px solid rgba(243, 234, 40, 0.3);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+
+/* =======================================================
+   NÚT XUẤT EXCEL
+   ======================================================= */
+.export-section {
+    margin: 20px 0;
+    text-align: right; /* Căn nút sang bên phải */
+    padding-right: 10px;
+}
+
+.btn-excel {
+    background-color: #217346; /* Màu xanh đặc trưng của Excel */
+    color: white;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px; /* Khoảng cách giữa icon và chữ */
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.btn-excel i {
+    font-size: 1.2rem;
+}
+
+/* Hiệu ứng khi di chuột vào nút */
+.btn-excel:hover {
+    background-color: #1e6b40;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(33, 115, 70, 0.6); /* Phát sáng màu xanh */
+    color: #fff;
+}

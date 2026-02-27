@@ -1,0 +1,358 @@
+.content {
+  flex: 1;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  overflow-y: auto;
+}
+
+.content h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-family: 'Anton', sans-serif;
+}
+
+.suatchieu-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.suatchieu-table thead {
+  background-color: var(--primary-color);
+  color: black;
+}
+
+.suatchieu-table th, .suatchieu-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.suatchieu-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.container {
+  display: flex;
+}
+
+/* Form Styling */
+.form-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  color: black;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ccc;  
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-group input:focus {
+  border-color: #f3ea28; 
+  outline: none;
+  box-shadow: 0 0 6px rgba(255, 102, 0, 0.3);
+}
+.btn-add {
+  background-color: #3AB0FF;
+  color: white;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(58, 176, 255, 0.3);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-add:hover {
+  background-color: #269fe0; 
+  box-shadow: 0 6px 12px rgba(58, 176, 255, 0.4); 
+}
+
+/* Phần chức năng */
+.btn-edit {
+  background-color: #4CAF50; 
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(76, 175, 80, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-edit:hover {
+  background-color: #45a049;
+}
+.btn-delete {
+  background-color: #f44336;
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 8px;
+  box-shadow: 0 3px 6px rgba(244, 67, 54, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-bottom:20px;
+}
+.btn-delete:hover {
+  background-color: #d32f2f;
+}
+
+/* Alert box */
+.alert-box {
+  background-color: var(--primary-color);
+  color: #000;
+  font-weight: 500;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  border-left: 6px solid #ff9900;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 4px 8px rgba(255, 255, 0, 0.3);
+  animation: fadeIn 0.5s ease;
+}
+.alert-box p{
+  margin: 0 auto;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Overlay */
+.edit-form-overlay {
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Form chi tiết */
+.edit-form {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 400px;
+  color: #000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: slideDown 0.3s ease;
+}
+
+.edit-form h3 {
+  margin-top: 0;
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.edit-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancel {
+  background-color: #6c757d;
+  color: white;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.btn-cancel:hover {
+  background-color: #5a6268;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.status {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 12px;      /* cho cao ngang nút */
+  border-radius: 6px;
+  display: inline-flex;   /* canh giữa chữ */
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;       /* cho chiều rộng đều, đẹp */
+  height: 34px;           /* fix chiều cao bằng nút */
+  box-sizing: border-box; /* tránh padding làm to thêm */
+}
+
+.status.paid {
+  background: #28a745; /* xanh */
+  color: #fff;
+}
+
+.status.unpaid {
+  background: #dc3545; /* đỏ */
+  color: #fff;
+}
+
+
+/* Canh giữa nội dung trong ô Chức năng */
+.action-col {
+  display: flex;
+  align-items: center; /* Căn giữa theo chiều dọc */
+  justify-content: flex-start; /* Căn trái (hoặc để center nếu muốn nằm giữa ô) */
+  gap: 8px; /* Khoảng cách giữa 2 nút */
+  padding: 8px !important; /* Ghi đè padding mặc định của bảng */
+}
+
+/* Style chung cho nút hành động */
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; /* Khoảng cách giữa icon và chữ */
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px; /* Chữ nhỏ gọn hơn */
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid transparent; /* Chuẩn bị cho hover */
+  white-space: nowrap; /* Chống xuống dòng chữ */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* Đổ bóng nhẹ cho nổi */
+}
+
+/* Nút Xem (Màu xanh dương dịu hơn) */
+.btn-view {
+  background-color: #3b82f6; 
+  color: white;
+}
+.btn-view:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px); /* Nhấc nhẹ nút lên khi di chuột */
+}
+
+/* Nút Duyệt/Xác thực (Màu xanh lá) */
+.btn-verify {
+  background-color: #10b981;
+  color: white;
+}
+.btn-verify:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+}
+
+/* Responsive: Ẩn chữ trên màn hình nhỏ, chỉ hiện icon */
+@media (max-width: 768px) {
+  .btn-action span {
+    display: none;
+  }
+  .btn-action {
+    padding: 6px 10px;
+  }
+}
+/* 1. Đảm bảo các Form nằm ngang hàng nhau */
+.action-col {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+  padding: 8px !important;
+}
+
+/* Loại bỏ margin mặc định của form để không bị đẩy lệch */
+.action-col form {
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Style lại nút Button cho đẹp (như thẻ a lúc nãy) */
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  
+  /* Reset style mặc định của button */
+  border: none;
+  cursor: pointer;
+  font-family: inherit; /* Để font chữ giống web */
+  
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  color: white; /* Chữ màu trắng */
+}
+
+/* Màu nút Xem */
+.btn-view {
+  background-color: #3b82f6; 
+}
+.btn-view:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+/* Màu nút Duyệt */
+.btn-verify {
+  background-color: #10b981;
+}
+.btn-verify:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+}
+/* Dòng chứa tổng cộng */
+.total-row td {
+    background-color: transparent !important;
+    border: none !important;
+    padding-top: 20px; /* Cách xa bảng một chút cho thoáng */
+}
+
+/* Chữ "TỔNG CỘNG" */
+.total-label {
+    text-align: right; /* Căn phải để chữ dính sát vào số tiền */
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    padding-right: 20px; /* Khoảng cách giữa chữ và số tiền */
+}
+
+/* Số Tiền (140,000 đ) */
+.total-amount {
+    text-align: left; /* Để số tiền nằm thẳng hàng với cột "Thành Tiền" */
+    font-size: 24px;
+    font-weight: 900;
+    color: #f3ea28; /* Màu vàng neon */
+    text-shadow: 0 0 10px rgba(243, 234, 40, 0.3);
+}
